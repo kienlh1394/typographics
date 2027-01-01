@@ -4,7 +4,7 @@
 // typographics kinetic "line" "line"     -> kinetic typography, one scene per argument
 // typographics kinetic reel.json out.mp4 -> the same, from a beat-by-beat spec
 // typographics render spec.json out.png  -> PNG, MP4 or transparent layers
-import { execFileSync } from 'child_process'; import path from 'path'; import { fileURLToPath } from 'url'; import fs from 'fs';
+import { execFileSync, spawnSync } from 'child_process'; import path from 'path'; import os from 'os'; import { createRequire } from 'module'; import { fileURLToPath, pathToFileURL } from 'url'; import fs from 'fs';
 import { compose, PRESETS, PALETTES } from './compose.mjs';
 import { MOOD, LAYOUT, EFFECT, PALETTE, isEnglish, toCore, fromCore, manifest } from './names.mjs';
 
@@ -15,6 +15,7 @@ const NAME = { '--mood': '--y', '--tone': '--y', '--out': '--ra', '-o': '--ra', 
 const HELP = `typographics "*Lorem* ~et~ | *ipsum* ~in~ | *dolor*" --mood love -o out
 
 Commands
+  typographics doctor                     check Node, a browser and ffmpeg before rendering
   typographics kinetic "line" ["line" ...] [-o out.mp4]
                                           kinetic video, one scene per argument
   typographics kinetic <reel.json> <out.mp4|out.png> [--fps 30] [--at seconds]
@@ -57,6 +58,41 @@ function kinetic(args) {
   run('kinetic.mjs', [file, out, ...pass]);
 }
 
+// typographics doctor: checks what rendering needs, without rendering. Exit code 1 if anything is missing.
+function doctor() {
+  const env = process.env, platform = process.platform, lines = []; let fails = 0;
+  const check = (ok, msg, hint) => { lines.push(`  [${ok ? ' ok ' : 'FAIL'}] ${msg}`); if (!ok) { fails++; if (hint) lines.push(`         ${hint}`); } };
+
+  const major = +process.versions.node.split('.')[0];
+  check(major >= 18, `Node.js ${process.versions.node} (needs 18 or later)`, 'Install Node.js 18 or later from https://nodejs.org');
+
+  // same order as scripts/render.mjs: TYPOGRAPHICS_BROWSER, installed Edge or Chrome, then Playwright's Chromium
+  const cache = env.TYPOGRAPHICS_CACHE || path.join(os.homedir(), '.cache', 'typographics');
+  const winDirs = [env['ProgramFiles(x86)'], env.ProgramFiles, env.LOCALAPPDATA].filter(Boolean);
+  const known = platform === 'win32' ? winDirs.flatMap(d => [`${d}\\Microsoft\\Edge\\Application\\msedge.exe`, `${d}\\Google\\Chrome\\Application\\chrome.exe`])
+    : platform === 'darwin' ? ['/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome']
+    : ['/usr/bin/microsoft-edge', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/opt/pw-browsers/chromium'];
+  let browser = [env.TYPOGRAPHICS_BROWSER, ...known].find(p => p && fs.existsSync(p));
+  if (!browser) for (const from of [import.meta.url, pathToFileURL(path.join(cache, 'x.js')).href, pathToFileURL(path.join(process.cwd(), 'x.js')).href]) {
+    try { const exe = createRequire(from)('playwright').chromium.executablePath(); if (exe && fs.existsSync(exe)) { browser = exe; break; } } catch {}
+  }
+  check(!!browser, browser ? `Browser: ${browser}` : 'Browser: none found (Edge, Chrome or Playwright Chromium)', 'Install Microsoft Edge or Google Chrome, or run: npx playwright install chromium');
+
+  // ffmpeg is needed for MP4 only; PNG and layers work without it
+  const ff = env.FFMPEG || 'ffmpeg', v = spawnSync(ff, ['-version'], { encoding: 'utf8' });
+  const hint = { win32: 'winget install Gyan.FFmpeg (then open a new terminal)', darwin: 'brew install ffmpeg', linux: 'sudo apt install ffmpeg' }[platform] || 'Install ffmpeg from https://ffmpeg.org';
+  if (v.error) check(false, `ffmpeg not found (looked for "${ff}")`, `Needed for MP4 output. ${hint}, or set FFMPEG to its full path`);
+  else {
+    const version = (v.stdout || '').split('\n')[0].replace(/^ffmpeg version /, '').split(' ')[0] || 'unknown version';
+    const enc = ['libx264', 'h264_nvenc', 'h264_videotoolbox', 'h264_mf', 'libopenh264', 'mpeg4'].find(c => spawnSync(ff, ['-loglevel', 'error', '-f', 'lavfi', '-i', 'color=red:s=320x240:r=30', '-frames:v', '3', '-c:v', c, '-pix_fmt', 'yuv420p', '-f', 'null', '-']).status === 0);
+    check(!!enc, `ffmpeg ${version} (encoder: ${enc || 'none'})`, `This ffmpeg cannot write MP4. ${hint} installs a full build`);
+  }
+
+  console.log('typographics doctor\n' + lines.join('\n'));
+  console.log(fails ? `\n${fails} problem${fails > 1 ? 's' : ''} found. Fix ${fails > 1 ? 'them' : 'it'}, then run doctor again.` : '\nAll checks passed. Ready to render.');
+  return fails ? 1 : 0;
+}
+
 const run = (file, args, capture) => execFileSync(process.execPath, [script(file), ...args], capture ? { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] } : { stdio: 'inherit' });
 // Specs and manifests are written with the public names; the core reads its own, so translate on the way in and out.
 function render(input, output, more = []) {
@@ -72,7 +108,8 @@ const argv = process.argv.slice(2);
 if (!argv.length || argv.includes('--help') || argv.includes('-h')) { console.log(HELP); process.exit(argv.length ? 0 : 2); }
 
 try {
-  if (argv[0] === 'render') render(argv[1], argv[2], argv.slice(3));
+  if (argv[0] === 'doctor') process.exitCode = doctor();
+  else if (argv[0] === 'render') render(argv[1], argv[2], argv.slice(3));
   else if (argv[0] === 'kinetic') kinetic(argv.slice(1));
   else {
     const only = argv[0] === 'layout' || argv[0] === 'propose', rest = only ? argv.slice(1) : argv.slice();

@@ -1,0 +1,80 @@
+name: smoke-test
+
+# Renders one lockup and one short kinetic MP4 on each OS, so a broken pipeline shows up before a release.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: smoke (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    defaults:
+      run:
+        shell: bash
+        working-directory: skills/typographics
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install ffmpeg
+        run: |
+          case "$RUNNER_OS" in
+            Windows) choco install ffmpeg -y --no-progress ;;
+            macOS) brew install ffmpeg ;;
+            Linux) sudo apt-get update && sudo apt-get install -y ffmpeg ;;
+          esac
+        working-directory: .
+
+      - name: Install Playwright Chromium into the default cache
+        # render.mjs looks for playwright in ~/.cache/typographics when the repo has no node_modules
+        run: |
+          mkdir -p "$HOME/.cache/typographics"
+          cd "$HOME/.cache/typographics"
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+        working-directory: .
+
+      - name: Doctor
+        run: node bin/typographics.mjs doctor
+
+      - name: Lettering lockup renders to PNG
+        run: |
+          node bin/typographics.mjs "*Lorem* ~et~ | *ipsum* ~in~ | *dolor*" --mood love -o out
+          ls out/*.png
+          test "$(ls out/*.png | wc -l)" -ge 1
+
+      - name: Kinetic scenes render to MP4
+        run: |
+          node bin/typographics.mjs kinetic \
+            "Lorem ipsum | dolor sit amet" \
+            "tracking: TEMPOR" \
+            "magna [aliqua/veniam/nostrud] enim" \
+            "DOLOR > LORDO" \
+            "lorem {arrow} ipsum" \
+            --size 640x360 --fps 12 -o out/kinetic.mp4
+          test -s out/kinetic.mp4
+
+      - name: Keep the output for inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-output-${{ matrix.os }}
+          path: skills/typographics/out/
+          if-no-files-found: ignore
+          retention-days: 7

@@ -123,6 +123,22 @@ node skills/typographics/bin/typographics.mjs render out/<spec>.json out/final.p
 
 **Requirements:** Node 18 or later; Edge, Chrome or Playwright Chromium; ffmpeg for MP4. Fonts and Node packages are downloaded on first run.
 
+Install ffmpeg with one line (PNG and layer output work without it):
+
+```bash
+winget install Gyan.FFmpeg    # Windows, then open a new terminal
+brew install ffmpeg           # macOS
+sudo apt install ffmpeg       # Linux (Debian, Ubuntu)
+```
+
+Check everything before the first render:
+
+```bash
+npx github:kienlh1394/typographics doctor
+```
+
+`doctor` checks the Node.js version, a browser and ffmpeg, and prints the install command for anything missing. It exits with code 1 if something is missing.
+
 ## Roadmap & Current Scope
 
 Built and tested on Windows. Help is welcome on any of these:
