@@ -40,14 +40,9 @@ jobs:
           esac
         working-directory: .
 
-      - name: Install Playwright Chromium into the default cache
-        # render.mjs looks for playwright in ~/.cache/typographics when the repo has no node_modules
-        run: |
-          mkdir -p "$HOME/.cache/typographics"
-          cd "$HOME/.cache/typographics"
-          npm init -y > /dev/null
-          npm install --no-audit --no-fund playwright
-          npx playwright install --with-deps chromium
+      - name: Install Playwright Chromium (browser only)
+        # The Node packages are left to the renderer on purpose, so this job tests a real first run.
+        run: npx --yes playwright install --with-deps chromium
         working-directory: .
 
       - name: Doctor

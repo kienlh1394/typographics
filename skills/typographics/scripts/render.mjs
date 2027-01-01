@@ -14,7 +14,13 @@ const require = createRequire(import.meta.url), cache = process.env.TYPOGRAPHICS
 const khoa = path.join(cache, '.dang-cai'), ngu = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 const caiGoi = (n, xong = () => false) => { fs.mkdirSync(cache, { recursive: true }); for (const t0 = Date.now(); ;) { try { fs.mkdirSync(khoa); break; } catch { if (Date.now() - t0 > 180000) throw new Error('timed out waiting for a package install; if no other render is running, delete the folder ' + khoa); ngu(300); } } try { if (xong()) return; execSync(`npm i --no-audit --no-fund --prefix "${cache}" ${n}`, { stdio: 'ignore', env: { ...process.env, PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1' } }); } finally { fs.rmdirSync(khoa); } };
 // tìm gói ở: cạnh skill, thư mục đang đứng, kho cache, gói toàn cục; không có thì cài vào cache
-const goi = n => { for (const d of [() => require(n), () => createRequire(path.join(process.cwd(), 'x.js'))(n), () => createRequire(path.join(cache, 'x.js'))(n), () => require(path.join(execSync('npm root -g', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(), n))]) try { return d(); } catch {} caiGoi(n); return createRequire(path.join(cache, 'x.js'))(n); };
+// Only require what is already on disk: Node remembers a failed lookup, so requiring first would still fail after installing.
+const coGoi = (dir, n) => { for (let d = dir; ; d = path.dirname(d)) { if (fs.existsSync(path.join(d, 'node_modules', n, 'package.json'))) return true; if (d === path.dirname(d)) return false; } };
+const goi = n => {
+  for (const d of [path.dirname(fileURLToPath(import.meta.url)), process.cwd(), cache]) if (coGoi(d, n)) try { return createRequire(path.join(d, 'x.js'))(n); } catch {}
+  try { const g = path.join(execSync('npm root -g', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(), n); if (fs.existsSync(path.join(g, 'package.json'))) return require(g); } catch {}
+  caiGoi(n); return createRequire(path.join(cache, 'x.js'))(n);
+};
 const pw = goi('playwright');
 async function moTrinhDuyet() { // thử lần lượt cho tới khi mở được
   const loi = [], thu = [process.env.TYPOGRAPHICS_BROWSER && { executablePath: process.env.TYPOGRAPHICS_BROWSER }, {}, { channel: 'msedge' }, { channel: 'chrome' }, ...['/opt/pw-browsers/chromium', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/google-chrome'].filter(f => fs.existsSync(f)).map(executablePath => ({ executablePath, args: ['--no-sandbox'] }))].filter(Boolean);
