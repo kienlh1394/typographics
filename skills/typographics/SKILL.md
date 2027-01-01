@@ -1,13 +1,18 @@
 ---
 name: typographics
-description: Turn a short line of Vietnamese or English into a typographic lockup (hand-lettering style word art) where the text is the picture, for posters, social posts, quotes, greetings, stickers and video keywords. Renders PNG, MP4 or transparent per-word layers and checks Vietnamese diacritics. Use when the user asks for typography, lettering, a text lockup, kinetic type, a quote design, keyword overlays, "chữ cho đẹp", "cụm chữ" or "typo Tết". Not for designing fonts or laying out long documents.
+description: Make kinetic typography videos (words that move and re-arrange beat by beat) and typographic lockups (hand-lettering style word art) from English, accented Latin or Vietnamese text, for posters, social posts, quotes, greetings, stickers and video keywords. Renders PNG, MP4 or transparent per-word layers and checks Vietnamese diacritics. Use when the user asks for typography, lettering, a text lockup, kinetic type, a quote design, keyword overlays, "chữ cho đẹp", "cụm chữ" or "typo Tết". Not for designing fonts or laying out long documents.
 ---
 
 # Typographics: the words are the picture
 
 Goal: the reader gets the message in one second and the arrangement looks deliberate. Letters are shaped, interlocked and layered, not just placed on a background.
 
-## Workflow
+## Moving or still?
+
+- **Several lines, a script, lyrics or "kinetic typography"**: read `references/kinetic.md`, plan the beats, copy the closest file in `examples/`, replace words, boxes and times, then run `node bin/typographics.mjs kinetic my.json out/reel.mp4`. Check a frame in the middle of every beat (`--at 2.5` with a `.png` output).
+- **One line, a poster or a keyword**: follow the workflow below.
+
+## Workflow for a lockup
 
 1. **Settle the brief.** The text, the mood, the canvas, still or animated, photo background or not. Pick a default for anything missing and say so. Never invent dates, numbers or names.
 2. **Read `references/matrix.md`**: how text length, layout, font, case, layering and effect depend on each other.
@@ -15,16 +20,16 @@ Goal: the reader gets the message in one second and the arrangement looks delibe
    `|` new row, `*key word*`, `~connector~`, `//` small secondary text.
 4. **Get three options:**
    ```bash
-   node scripts/chon.mjs "*Nap* *first* | ~and~ *worry* | *later* // Sunday rules" --y vui --ra out
+   node bin/typographics.mjs layout "*Nap* *first* | ~and~ *worry* | *later* // Sunday rules" --mood fun -o out
    ```
-   `--y` mood: `nho` longing, `yeu` love, `vui` fun, `tet` holiday, `hoai-co` nostalgic, `manh` bold, `tho` poetic.
-   Force choices with `--bo-cuc` (layout), `--effect`, `--mau` (palette), `--kho 1080x1920` (canvas), `--anh bg.jpg` (photo), `--n` (count).
+   `--mood`: `longing`, `love`, `fun`, `holiday`, `nostalgic`, `bold`, `poetic`.
+   Force choices with `--layout`, `--effect`, `--palette` (values: `--help`), `--size 1080x1920`, `--image bg.jpg`, `--count`. Without `layout`, the same command also renders all three.
    Each option is an editable JSON spec, printed with its reasons.
 5. **Render all three** (safe to run in parallel):
    ```bash
-   node scripts/render.mjs out/pa1-....json out/pa1.png
-   node scripts/render.mjs out/pa1-....json out/pa1.mp4 --fps 30
-   node scripts/render.mjs out/pa1-....json out/pa1.lop.json
+   node bin/typographics.mjs render out/pa1-....json out/pa1.png
+   node bin/typographics.mjs render out/pa1-....json out/pa1.mp4 --fps 30
+   node bin/typographics.mjs render out/pa1-....json out/pa1.lop.json
    ```
    `.lop.json` writes one transparent image per word and swash, with position and entry time, for Remotion or a video editor.
    The script prints why each word got its case, how much any letter is covered, and warnings. Do not deliver while a warning remains.

@@ -1,0 +1,32 @@
+name: AI issue triage
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: ai-issue-triage-${{ github.event.issue.number }}
+
+jobs:
+  triage:
+    if: github.event.issue.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install --no-save --no-audit --no-fund --ignore-scripts @anthropic-ai/sdk@1
+      # The issue text is read from the event file inside the script, never pasted into a shell command.
+      - run: node .github/scripts/triage.mjs
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          TRIAGE_MODEL: claude-haiku-5-5

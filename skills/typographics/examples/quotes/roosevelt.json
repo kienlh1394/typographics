@@ -1,0 +1,136 @@
+{
+ "w": 1280,
+ "h": 640,
+ "scenes": [
+  {
+   "bg": "#efe4d0",
+   "dur": 4.8,
+   "drift": 0,
+   "els": [
+    {
+     "text": "THE ONLY THING WE HAVE TO FEAR IS",
+     "font": "big-shoulders-display:800",
+     "color": "#12382f",
+     "at": 0,
+     "enter": "rise",
+     "gap": 0.03,
+     "poses": [
+      {
+       "box": [
+        80,
+        65,
+        1440,
+        85
+       ],
+       "align": "left"
+      }
+     ]
+    },
+    {
+     "text": "FEAR",
+     "font": "phudu:900",
+     "color": "#c4623a",
+     "at": 1.3,
+     "enter": "grow",
+     "gap": 0.08,
+     "poses": [
+      {
+       "box": [
+        80,
+        185,
+        1440,
+        545
+       ]
+      },
+      {
+       "t": 2.15,
+       "box": [
+        80,
+        185,
+        1060,
+        540
+       ],
+       "align": "left"
+      }
+     ]
+    },
+    {
+     "kind": "shape",
+     "w": 520,
+     "h": 800,
+     "round": 0,
+     "fill": "#12382f",
+     "at": 0,
+     "poses": [
+      {
+       "x": 2060,
+       "y": 585
+      },
+      {
+       "t": 2.15,
+       "x": 1440,
+       "y": 585
+      }
+     ]
+    },
+    {
+     "text": "itself.",
+     "font": "style-script",
+     "color": "#e6bf6b",
+     "at": 2.45,
+     "enter": "draw",
+     "gap": 0.035,
+     "poses": [
+      {
+       "box": [
+        1215,
+        260,
+        320,
+        230
+       ],
+       "align": "left"
+      }
+     ]
+    },
+    {
+     "text": "FRANKLIN D.",
+     "font": "big-shoulders-display:800",
+     "color": "#efe4d0",
+     "at": 3,
+     "enter": "rise",
+     "gap": 0.02,
+     "poses": [
+      {
+       "box": [
+        1215,
+        625,
+        300,
+        46
+       ],
+       "align": "left"
+      }
+     ]
+    },
+    {
+     "text": "ROOSEVELT",
+     "font": "big-shoulders-display:800",
+     "color": "#efe4d0",
+     "at": 3.1,
+     "enter": "rise",
+     "gap": 0.02,
+     "poses": [
+      {
+       "box": [
+        1215,
+        685,
+        300,
+        46
+       ],
+       "align": "left"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

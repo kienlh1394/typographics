@@ -1,0 +1,156 @@
+{
+ "w": 1280,
+ "h": 640,
+ "scenes": [
+  {
+   "bg": "#e6bf6b",
+   "dur": 4.8,
+   "drift": 0,
+   "els": [
+    {
+     "text": "TO BE,",
+     "font": "anton",
+     "color": "#43243f",
+     "at": 0,
+     "enter": "rise",
+     "gap": 0.035,
+     "poses": [
+      {
+       "box": [
+        200,
+        130,
+        1200,
+        540
+       ]
+      },
+      {
+       "t": 0.85,
+       "box": [
+        80,
+        90,
+        640,
+        390
+       ],
+       "align": "left"
+      }
+     ]
+    },
+    {
+     "kind": "shape",
+     "w": 900,
+     "h": 1020,
+     "round": 0,
+     "fill": "#43243f",
+     "at": 0,
+     "poses": [
+      {
+       "x": 2150,
+       "y": 450
+      },
+      {
+       "t": 0.85,
+       "x": 1250,
+       "y": 450
+      }
+     ]
+    },
+    {
+     "text": "OR NOT",
+     "font": "anton",
+     "color": "#e6bf6b",
+     "at": 1.1,
+     "enter": "rise",
+     "gap": 0.035,
+     "poses": [
+      {
+       "box": [
+        880,
+        90,
+        640,
+        165
+       ],
+       "align": "left"
+      }
+     ]
+    },
+    {
+     "text": "TO BE,",
+     "font": "anton",
+     "color": "#e6bf6b",
+     "at": 1.45,
+     "enter": "rise",
+     "gap": 0.035,
+     "poses": [
+      {
+       "box": [
+        880,
+        300,
+        640,
+        185
+       ],
+       "align": "left"
+      }
+     ]
+    },
+    {
+     "kind": "shape",
+     "w": 1700,
+     "h": 400,
+     "round": 0,
+     "fill": "#12382f",
+     "at": 0,
+     "poses": [
+      {
+       "x": 800,
+       "y": 1180
+      },
+      {
+       "t": 2,
+       "x": 800,
+       "y": 760
+      }
+     ]
+    },
+    {
+     "text": "that is the question.",
+     "font": "style-script",
+     "color": "#efe4d0",
+     "at": 2.25,
+     "enter": "draw",
+     "gap": 0.035,
+     "len": 0.9,
+     "poses": [
+      {
+       "box": [
+        80,
+        600,
+        850,
+        140
+       ],
+       "align": "left"
+      }
+     ]
+    },
+    {
+     "text": "WILLIAM SHAKESPEARE",
+     "font": "big-shoulders-display:800",
+     "color": "#e6bf6b",
+     "at": 3,
+     "enter": "rise",
+     "gap": 0.02,
+     "poses": [
+      {
+       "box": [
+        1060,
+        655,
+        460,
+        46
+       ],
+       "align": "right"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

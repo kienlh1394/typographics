@@ -1,0 +1,117 @@
+{
+ "w": 1280,
+ "h": 640,
+ "scenes": [
+  {
+   "bg": "#bcd3c6",
+   "dur": 4.8,
+   "drift": 0,
+   "els": [
+    {
+     "text": "I THINK,",
+     "font": "anton",
+     "color": "#12382f",
+     "at": 0,
+     "enter": "rise",
+     "gap": 0.035,
+     "poses": [
+      {
+       "box": [
+        200,
+        200,
+        1200,
+        400
+       ]
+      },
+      {
+       "t": 0.85,
+       "box": [
+        70,
+        75,
+        300,
+        120
+       ],
+       "align": "left"
+      }
+     ]
+    },
+    {
+     "text": "therefore",
+     "font": "style-script",
+     "color": "#c4623a",
+     "at": 1.1,
+     "enter": "draw",
+     "gap": 0.035,
+     "poses": [
+      {
+       "box": [
+        70,
+        240,
+        300,
+        130
+       ],
+       "align": "left"
+      }
+     ]
+    },
+    {
+     "kind": "shape",
+     "w": 1260,
+     "h": 1020,
+     "round": 0,
+     "fill": "#12382f",
+     "at": 0,
+     "poses": [
+      {
+       "x": 2360,
+       "y": 450
+      },
+      {
+       "t": 1.6,
+       "x": 1060,
+       "y": 450
+      }
+     ]
+    },
+    {
+     "text": "I AM.",
+     "font": "phudu:900",
+     "color": "#efe4d0",
+     "at": 1.85,
+     "enter": "grow",
+     "gap": 0.08,
+     "poses": [
+      {
+       "box": [
+        500,
+        90,
+        1020,
+        480
+       ],
+       "align": "left"
+      }
+     ]
+    },
+    {
+     "text": "René Descartes",
+     "font": "style-script",
+     "color": "#e6bf6b",
+     "at": 2.6,
+     "enter": "draw",
+     "gap": 0.035,
+     "poses": [
+      {
+       "box": [
+        500,
+        620,
+        560,
+        120
+       ],
+       "align": "left"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

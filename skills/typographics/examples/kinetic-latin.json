@@ -1,0 +1,588 @@
+{
+ "w": 1280,
+ "h": 720,
+ "scenes": [
+  {
+   "bg": "#efe4d0",
+   "dur": 3.1,
+   "els": [
+    {
+     "kind": "shape",
+     "w": 620,
+     "h": 900,
+     "round": 0,
+     "fill": "#bcd3c6",
+     "at": 0.9,
+     "poses": [
+      {
+       "x": 1900,
+       "y": 450
+      },
+      {
+       "t": 0.95,
+       "x": 1290,
+       "y": 450
+      }
+     ]
+    },
+    {
+     "text": "LÓREM ÌPSÛM",
+     "font": "anton",
+     "color": "#12382f",
+     "enter": "rise",
+     "poses": [
+      {
+       "box": [
+        160,
+        270,
+        1280,
+        340
+       ]
+      },
+      {
+       "t": 0.95,
+       "box": [
+        90,
+        590,
+        1420,
+        230
+       ],
+       "color": "#c4623a",
+       "align": "left"
+      }
+     ]
+    },
+    {
+     "text": "dölor sît",
+     "font": "style-script",
+     "color": "#12382f",
+     "enter": "draw",
+     "at": 1.05,
+     "poses": [
+      {
+       "box": [
+        90,
+        90,
+        800,
+        200
+       ],
+       "align": "left"
+      }
+     ]
+    },
+    {
+     "kind": "pill",
+     "text": "åmet élit",
+     "font": "big-shoulders-display:800",
+     "color": "#efe4d0",
+     "fill": "#12382f",
+     "round": 0,
+     "at": 1.4,
+     "box": [
+      90,
+      360,
+      560,
+      130
+     ]
+    },
+    {
+     "text": "TÊMPÕR",
+     "font": "phudu:900",
+     "color": "#43243f",
+     "enter": "grow",
+     "at": 1.95,
+     "poses": [
+      {
+       "box": [
+        1030,
+        90,
+        480,
+        400
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bg": "#43243f",
+   "cut": "up",
+   "dur": 2.6,
+   "els": [
+    {
+     "kind": "ribbon",
+     "text": "NÕSTRÜD",
+     "font": "anton",
+     "color": "#e6bf6b",
+     "fill": "#43243f",
+     "y": 0,
+     "h": 225,
+     "rot": 0,
+     "from": "left",
+     "at": 0.1
+    },
+    {
+     "kind": "ribbon",
+     "text": "ÛLLÁMÇO",
+     "font": "phudu:900",
+     "color": "#43243f",
+     "fill": "#e6bf6b",
+     "y": 225,
+     "h": 225,
+     "rot": 0,
+     "from": "right",
+     "at": 0.3
+    },
+    {
+     "kind": "ribbon",
+     "text": "LÀBÖRÍS",
+     "font": "anton",
+     "color": "#efe4d0",
+     "fill": "#c4623a",
+     "y": 450,
+     "h": 225,
+     "rot": 0,
+     "from": "left",
+     "at": 0.5
+    },
+    {
+     "kind": "ribbon",
+     "text": "NÕSTRÜD",
+     "font": "phudu:900",
+     "color": "#12382f",
+     "fill": "#bcd3c6",
+     "y": 675,
+     "h": 225,
+     "rot": 0,
+     "from": "right",
+     "at": 0.7
+    }
+   ]
+  },
+  {
+   "bg": "#e6bf6b",
+   "cut": "door",
+   "dur": 2.9,
+   "els": [
+    {
+     "kind": "shape",
+     "w": 1000,
+     "fill": "#c4623a",
+     "poses": [
+      {
+       "x": 800,
+       "y": 1500
+      },
+      {
+       "t": 0.1,
+       "x": 800,
+       "y": 980
+      }
+     ]
+    },
+    {
+     "kind": "arc",
+     "text": "ÇONSÉQÜÃT DÛIS ÂUTÈ",
+     "font": "anton",
+     "color": "#43243f",
+     "x": 800,
+     "y": 980,
+     "r": 560,
+     "size": 150,
+     "at": 0.35,
+     "spin": 0.03
+    },
+    {
+     "text": "îrürê",
+     "font": "style-script",
+     "color": "#efe4d0",
+     "enter": "draw",
+     "at": 1.35,
+     "poses": [
+      {
+       "box": [
+        520,
+        590,
+        560,
+        230
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bg": "#12382f",
+   "cut": "left",
+   "dur": 3,
+   "els": [
+    {
+     "kind": "shape",
+     "w": 430,
+     "h": 900,
+     "round": 0,
+     "fill": "#c4623a",
+     "at": 0.9,
+     "poses": [
+      {
+       "x": 1830,
+       "y": 450
+      },
+      {
+       "t": 0.95,
+       "x": 1385,
+       "y": 450
+      }
+     ]
+    },
+    {
+     "text": "Mágnä",
+     "font": "style-script",
+     "color": "#e6bf6b",
+     "enter": "draw",
+     "at": 0.2,
+     "poses": [
+      {
+       "box": [
+        480,
+        120,
+        640,
+        230
+       ]
+      },
+      {
+       "t": 0.95,
+       "box": [
+        1410,
+        90,
+        150,
+        720
+       ],
+       "rot": 90
+      }
+     ]
+    },
+    {
+     "text": "ÀLÏQÜA",
+     "font": "anton",
+     "color": "#efe4d0",
+     "enter": "rise",
+     "at": 0.45,
+     "poses": [
+      {
+       "box": [
+        360,
+        380,
+        880,
+        350
+       ]
+      },
+      {
+       "t": 0.95,
+       "box": [
+        1200,
+        90,
+        210,
+        720
+       ],
+       "rot": 90
+      }
+     ]
+    },
+    {
+     "text": "ÉNÎM",
+     "font": "phudu:900",
+     "color": "#bcd3c6",
+     "enter": "stretch",
+     "at": 1.25,
+     "poses": [
+      {
+       "box": [
+        90,
+        100,
+        980,
+        440
+       ],
+       "align": "left"
+      }
+     ]
+    },
+    {
+     "text": "vèniäm qûis",
+     "font": "style-script",
+     "color": "#e6bf6b",
+     "enter": "draw",
+     "at": 1.75,
+     "poses": [
+      {
+       "box": [
+        90,
+        590,
+        980,
+        220
+       ],
+       "align": "left"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bg": "#bcd3c6",
+   "cut": "slant",
+   "dur": 2.3,
+   "els": [
+    {
+     "kind": "march",
+     "text": "VÉLÍTÊ",
+     "font": "phudu:900",
+     "color": "#12382f",
+     "h": 300,
+     "y": 450,
+     "climb": 20,
+     "at": 0.1
+    }
+   ]
+  },
+  {
+   "bg": "#c4623a",
+   "cut": "up",
+   "dur": 2.5,
+   "els": [
+    {
+     "kind": "shape",
+     "w": 200,
+     "h": 150,
+     "round": 0,
+     "fill": "#a94f2c",
+     "at": 0.1,
+     "poses": [
+      {
+       "x": 100,
+       "y": 975
+      },
+      {
+       "t": 0.15000000000000002,
+       "x": 100,
+       "y": 825
+      }
+     ]
+    },
+    {
+     "kind": "shape",
+     "w": 200,
+     "h": 260,
+     "round": 0,
+     "fill": "#b45631",
+     "at": 0.22,
+     "poses": [
+      {
+       "x": 300,
+       "y": 1030
+      },
+      {
+       "t": 0.27,
+       "x": 300,
+       "y": 770
+      }
+     ]
+    },
+    {
+     "kind": "shape",
+     "w": 200,
+     "h": 200,
+     "round": 0,
+     "fill": "#a94f2c",
+     "at": 0.33999999999999997,
+     "poses": [
+      {
+       "x": 500,
+       "y": 1000
+      },
+      {
+       "t": 0.38999999999999996,
+       "x": 500,
+       "y": 800
+      }
+     ]
+    },
+    {
+     "kind": "shape",
+     "w": 200,
+     "h": 330,
+     "round": 0,
+     "fill": "#b45631",
+     "at": 0.45999999999999996,
+     "poses": [
+      {
+       "x": 700,
+       "y": 1065
+      },
+      {
+       "t": 0.51,
+       "x": 700,
+       "y": 735
+      }
+     ]
+    },
+    {
+     "kind": "shape",
+     "w": 200,
+     "h": 240,
+     "round": 0,
+     "fill": "#a94f2c",
+     "at": 0.58,
+     "poses": [
+      {
+       "x": 900,
+       "y": 1020
+      },
+      {
+       "t": 0.63,
+       "x": 900,
+       "y": 780
+      }
+     ]
+    },
+    {
+     "kind": "shape",
+     "w": 200,
+     "h": 300,
+     "round": 0,
+     "fill": "#b45631",
+     "at": 0.7,
+     "poses": [
+      {
+       "x": 1100,
+       "y": 1050
+      },
+      {
+       "t": 0.75,
+       "x": 1100,
+       "y": 750
+      }
+     ]
+    },
+    {
+     "kind": "shape",
+     "w": 200,
+     "h": 180,
+     "round": 0,
+     "fill": "#a94f2c",
+     "at": 0.82,
+     "poses": [
+      {
+       "x": 1300,
+       "y": 990
+      },
+      {
+       "t": 0.87,
+       "x": 1300,
+       "y": 810
+      }
+     ]
+    },
+    {
+     "kind": "shape",
+     "w": 200,
+     "h": 270,
+     "round": 0,
+     "fill": "#b45631",
+     "at": 0.94,
+     "poses": [
+      {
+       "x": 1500,
+       "y": 1035
+      },
+      {
+       "t": 0.99,
+       "x": 1500,
+       "y": 765
+      }
+     ]
+    },
+    {
+     "kind": "lens",
+     "text": "Éxçèptëur sînt ôccæcãt",
+     "font": "big-shoulders-display:800",
+     "color": "#efe4d0",
+     "box": [
+      200,
+      290,
+      1200,
+      170
+     ],
+     "at": 0.1
+    }
+   ]
+  },
+  {
+   "bg": "#43243f",
+   "cut": "iris",
+   "dur": 3.2,
+   "cam": [
+    {
+     "s": 2.1,
+     "rot": 9,
+     "x": -300,
+     "y": 60
+    },
+    {
+     "t": 0.75
+    }
+   ],
+   "els": [
+    {
+     "text": "ÇÛPÍDÀTÄT",
+     "font": "anton",
+     "color": "#e6bf6b",
+     "enter": "drop",
+     "gap": 0.06,
+     "at": 0.25,
+     "poses": [
+      {
+       "box": [
+        90,
+        130,
+        1420,
+        470
+       ]
+      }
+     ]
+    },
+    {
+     "text": "prôïdént",
+     "font": "style-script",
+     "color": "#bcd3c6",
+     "enter": "draw",
+     "at": 1.3,
+     "poses": [
+      {
+       "box": [
+        90,
+        620,
+        1000,
+        210
+       ],
+       "align": "left"
+      }
+     ]
+    },
+    {
+     "kind": "shape",
+     "w": 260,
+     "h": 130,
+     "round": 0,
+     "fill": "#c4623a",
+     "at": 1.6,
+     "poses": [
+      {
+       "x": 1380,
+       "y": 745
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

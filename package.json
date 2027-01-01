@@ -1,0 +1,17 @@
+{
+  "name": "typographics",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turn a line of English or Vietnamese into hand-lettering style lockups and layered video assets, with real fonts",
+  "license": "MIT",
+  "repository": "github:kienlh1394/typographics",
+  "bin": {
+    "typographics": "skills/typographics/bin/typographics.mjs"
+  },
+  "files": [
+    "skills"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

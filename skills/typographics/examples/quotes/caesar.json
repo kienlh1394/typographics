@@ -1,0 +1,107 @@
+{
+ "w": 1280,
+ "h": 640,
+ "scenes": [
+  {
+   "bg": "#c4623a",
+   "dur": 4.8,
+   "drift": 0,
+   "els": [
+    {
+     "text": "I CAME,",
+     "font": "anton",
+     "color": "#efe4d0",
+     "at": 0,
+     "enter": "rise",
+     "gap": 0.035,
+     "poses": [
+      {
+       "box": [
+        80,
+        190,
+        1440,
+        420
+       ]
+      },
+      {
+       "t": 0.75,
+       "box": [
+        80,
+        70,
+        400,
+        110
+       ],
+       "align": "left"
+      }
+     ]
+    },
+    {
+     "text": "I SAW,",
+     "font": "anton",
+     "color": "#efe4d0",
+     "at": 0.9,
+     "enter": "rise",
+     "gap": 0.035,
+     "poses": [
+      {
+       "box": [
+        80,
+        250,
+        1440,
+        440
+       ]
+      },
+      {
+       "t": 1.65,
+       "box": [
+        80,
+        215,
+        620,
+        165
+       ],
+       "align": "left"
+      }
+     ]
+    },
+    {
+     "text": "I CONQUERED.",
+     "font": "anton",
+     "color": "#e6bf6b",
+     "at": 1.8,
+     "enter": "grow",
+     "gap": 0.035,
+     "poses": [
+      {
+       "box": [
+        80,
+        415,
+        1440,
+        320
+       ],
+       "align": "left"
+      }
+     ]
+    },
+    {
+     "text": "Julius Caesar",
+     "font": "style-script",
+     "color": "#efe4d0",
+     "at": 2.6,
+     "enter": "draw",
+     "gap": 0.035,
+     "poses": [
+      {
+       "box": [
+        1040,
+        85,
+        480,
+        120
+       ],
+       "align": "right"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

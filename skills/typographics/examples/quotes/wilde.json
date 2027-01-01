@@ -1,0 +1,99 @@
+{
+ "w": 1280,
+ "h": 640,
+ "scenes": [
+  {
+   "bg": "#43243f",
+   "dur": 4.8,
+   "drift": 0,
+   "els": [
+    {
+     "text": "I CAN RESIST",
+     "font": "big-shoulders-display:800",
+     "color": "#bcd3c6",
+     "at": 0,
+     "enter": "rise",
+     "gap": 0.035,
+     "poses": [
+      {
+       "box": [
+        80,
+        270,
+        1440,
+        260
+       ]
+      },
+      {
+       "t": 0.8,
+       "box": [
+        80,
+        70,
+        760,
+        120
+       ],
+       "align": "left"
+      }
+     ]
+    },
+    {
+     "text": "EVERYTHING EXCEPT",
+     "font": "big-shoulders-display:800",
+     "color": "#bcd3c6",
+     "at": 0.95,
+     "enter": "rise",
+     "gap": 0.03,
+     "poses": [
+      {
+       "box": [
+        80,
+        220,
+        1000,
+        120
+       ],
+       "align": "left"
+      }
+     ]
+    },
+    {
+     "text": "temptation.",
+     "font": "style-script",
+     "color": "#e6bf6b",
+     "at": 1.95,
+     "enter": "draw",
+     "gap": 0.035,
+     "len": 1.15,
+     "poses": [
+      {
+       "box": [
+        80,
+        350,
+        1340,
+        380
+       ],
+       "align": "left"
+      }
+     ]
+    },
+    {
+     "text": "OSCAR WILDE",
+     "font": "big-shoulders-display:800",
+     "color": "#c4623a",
+     "at": 3,
+     "enter": "rise",
+     "gap": 0.02,
+     "poses": [
+      {
+       "box": [
+        1180,
+        75,
+        340,
+        50
+       ],
+       "align": "right"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
