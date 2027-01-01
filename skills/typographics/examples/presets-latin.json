@@ -1,0 +1,269 @@
+{
+ "width": 1920,
+ "height": 1080,
+ "scenes": [
+  {
+   "preset": "title",
+   "background": "#efe4d0",
+   "duration": 2.8,
+   "transition": "barn-door",
+   "layers": [
+    {
+     "type": "text",
+     "text": "Lórem ìpsûm",
+     "font": "anton",
+     "color": "#12382f",
+     "start": 0,
+     "animateIn": "slide-up",
+     "keyframes": [
+      {
+       "box": [
+        112,
+        162,
+        1376,
+        396
+       ]
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "dölor sît åmet",
+     "font": "style-script",
+     "color": "#a84a26",
+     "start": 0.8,
+     "animateIn": "wipe",
+     "keyframes": [
+      {
+       "box": [
+        160,
+        594,
+        1280,
+        198
+       ]
+      }
+     ],
+     "duration": 0.8
+    }
+   ]
+  },
+  {
+   "preset": "title",
+   "background": "#43243f",
+   "duration": 2.4,
+   "transition": "wipe-left",
+   "layers": [
+    {
+     "type": "text",
+     "text": "Çonséctëtûr {eyes} élit",
+     "font": "anton",
+     "color": "#e6bf6b",
+     "start": 0,
+     "animateIn": "slide-up",
+     "keyframes": [
+      {
+       "box": [
+        112,
+        225,
+        1376,
+        432
+       ]
+      }
+     ]
+    },
+    {
+     "type": "shape",
+     "width": 384,
+     "height": 41,
+     "cornerRadius": 0,
+     "fill": "#bcd3c6",
+     "keyframes": [
+      {
+       "x": 800,
+       "y": 1028.2499999999998
+      },
+      {
+       "time": 0.5,
+       "x": 800,
+       "y": 758.2499999999999
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "preset": "text-rotator",
+   "background": "#12382f",
+   "duration": 3.6,
+   "transition": "iris",
+   "layers": [
+    {
+     "type": "text-rotator",
+     "text": "mágnä",
+     "words": [
+      "âliqûa",
+      "véniäm",
+      "nõstrüd"
+     ],
+     "after": "ènim",
+     "font": "phudu:900",
+     "color": "#efe4d0",
+     "accent": "#e6bf6b",
+     "box": [
+      96,
+      378,
+      1408,
+      144
+     ],
+     "start": 0,
+     "interval": 0.7
+    }
+   ]
+  },
+  {
+   "preset": "tracking",
+   "background": "#bcd3c6",
+   "duration": 2.5,
+   "transition": "diagonal-wipe",
+   "layers": [
+    {
+     "type": "text",
+     "text": "TÊMPÕR",
+     "font": "anton",
+     "color": "#12382f",
+     "start": 0,
+     "animateIn": "pop",
+     "keyframes": [
+      {
+       "box": [
+        384,
+        306,
+        832,
+        234
+       ]
+      },
+      {
+       "time": 0.85,
+       "box": [
+        80,
+        306,
+        1440,
+        234
+       ],
+       "tracking": 0.39999999999999997
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "preset": "morph",
+   "background": "#c4623a",
+   "duration": 3,
+   "transition": "zoom-through",
+   "layers": [
+    {
+     "type": "morph",
+     "text": "DÖLÓR",
+     "to": "LÓRDÖ",
+     "font": "anton",
+     "color": "#efe4d0",
+     "accent": "#43243f",
+     "box": [
+      128,
+      216,
+      1344,
+      396
+     ],
+     "start": 0,
+     "time": 1.2
+    }
+   ]
+  },
+  {
+   "preset": "pill",
+   "background": "#e6bf6b",
+   "duration": 2.7,
+   "transition": "wipe-up",
+   "layers": [
+    {
+     "type": "text",
+     "text": "LÀBÖRÍS {arrow}",
+     "font": "phudu:900",
+     "color": "#43243f",
+     "start": 0,
+     "animateIn": "slide-down",
+     "keyframes": [
+      {
+       "box": [
+        112,
+        126,
+        1376,
+        414
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pill",
+     "text": "éxçèptëur {heart} sînt",
+     "font": "big-shoulders-display:800",
+     "color": "#e6bf6b",
+     "fill": "#12382f",
+     "start": 0.8,
+     "box": [
+      192,
+      612,
+      1216,
+      153
+     ]
+    }
+   ]
+  },
+  {
+   "preset": "title",
+   "background": "#efe4d0",
+   "duration": 2.4,
+   "transition": "barn-door",
+   "layers": [
+    {
+     "type": "text",
+     "text": "ÇÛPÍDÀTÄT {sparkle}",
+     "font": "anton",
+     "color": "#12382f",
+     "start": 0,
+     "animateIn": "slide-up",
+     "keyframes": [
+      {
+       "box": [
+        112,
+        162,
+        1376,
+        396
+       ]
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "prôïdént sûnt",
+     "font": "style-script",
+     "color": "#a84a26",
+     "start": 0.8,
+     "animateIn": "wipe",
+     "keyframes": [
+      {
+       "box": [
+        160,
+        594,
+        1280,
+        198
+       ]
+      }
+     ],
+     "duration": 0.8
+    }
+   ]
+  }
+ ]
+}

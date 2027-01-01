@@ -1,20 +1,21 @@
 {
- "w": 1280,
- "h": 640,
+ "width": 1280,
+ "height": 640,
  "scenes": [
   {
-   "bg": "#c4623a",
-   "dur": 4.8,
-   "drift": 0,
-   "els": [
+   "background": "#c4623a",
+   "duration": 4.8,
+   "pushIn": 0,
+   "layers": [
     {
+     "type": "text",
      "text": "I CAME,",
      "font": "anton",
      "color": "#efe4d0",
-     "at": 0,
-     "enter": "rise",
-     "gap": 0.035,
-     "poses": [
+     "start": 0,
+     "animateIn": "slide-up",
+     "stagger": 0.035,
+     "keyframes": [
       {
        "box": [
         80,
@@ -24,7 +25,7 @@
        ]
       },
       {
-       "t": 0.75,
+       "time": 0.75,
        "box": [
         80,
         70,
@@ -36,13 +37,14 @@
      ]
     },
     {
+     "type": "text",
      "text": "I SAW,",
      "font": "anton",
      "color": "#efe4d0",
-     "at": 0.9,
-     "enter": "rise",
-     "gap": 0.035,
-     "poses": [
+     "start": 0.9,
+     "animateIn": "slide-up",
+     "stagger": 0.035,
+     "keyframes": [
       {
        "box": [
         80,
@@ -52,7 +54,7 @@
        ]
       },
       {
-       "t": 1.65,
+       "time": 1.65,
        "box": [
         80,
         215,
@@ -64,13 +66,14 @@
      ]
     },
     {
+     "type": "text",
      "text": "I CONQUERED.",
      "font": "anton",
      "color": "#e6bf6b",
-     "at": 1.8,
-     "enter": "grow",
-     "gap": 0.035,
-     "poses": [
+     "start": 1.8,
+     "animateIn": "scale-y",
+     "stagger": 0.035,
+     "keyframes": [
       {
        "box": [
         80,
@@ -83,13 +86,14 @@
      ]
     },
     {
+     "type": "text",
      "text": "Julius Caesar",
      "font": "style-script",
      "color": "#efe4d0",
-     "at": 2.6,
-     "enter": "draw",
-     "gap": 0.035,
-     "poses": [
+     "start": 2.6,
+     "animateIn": "wipe",
+     "stagger": 0.035,
+     "keyframes": [
       {
        "box": [
         1040,

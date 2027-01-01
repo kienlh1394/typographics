@@ -1,20 +1,21 @@
 {
- "w": 1280,
- "h": 640,
+ "width": 1280,
+ "height": 640,
  "scenes": [
   {
-   "bg": "#bcd3c6",
-   "dur": 4.8,
-   "drift": 0,
-   "els": [
+   "background": "#bcd3c6",
+   "duration": 4.8,
+   "pushIn": 0,
+   "layers": [
     {
+     "type": "text",
      "text": "I THINK,",
      "font": "anton",
      "color": "#12382f",
-     "at": 0,
-     "enter": "rise",
-     "gap": 0.035,
-     "poses": [
+     "start": 0,
+     "animateIn": "slide-up",
+     "stagger": 0.035,
+     "keyframes": [
       {
        "box": [
         200,
@@ -24,7 +25,7 @@
        ]
       },
       {
-       "t": 0.85,
+       "time": 0.85,
        "box": [
         70,
         75,
@@ -36,13 +37,14 @@
      ]
     },
     {
+     "type": "text",
      "text": "therefore",
      "font": "style-script",
      "color": "#c4623a",
-     "at": 1.1,
-     "enter": "draw",
-     "gap": 0.035,
-     "poses": [
+     "start": 1.1,
+     "animateIn": "wipe",
+     "stagger": 0.035,
+     "keyframes": [
       {
        "box": [
         70,
@@ -55,32 +57,33 @@
      ]
     },
     {
-     "kind": "shape",
-     "w": 1260,
-     "h": 1020,
-     "round": 0,
+     "type": "shape",
+     "width": 1260,
+     "height": 1020,
+     "cornerRadius": 0,
      "fill": "#12382f",
-     "at": 0,
-     "poses": [
+     "start": 0,
+     "keyframes": [
       {
        "x": 2360,
        "y": 450
       },
       {
-       "t": 1.6,
+       "time": 1.6,
        "x": 1060,
        "y": 450
       }
      ]
     },
     {
+     "type": "text",
      "text": "I AM.",
      "font": "phudu:900",
      "color": "#efe4d0",
-     "at": 1.85,
-     "enter": "grow",
-     "gap": 0.08,
-     "poses": [
+     "start": 1.85,
+     "animateIn": "scale-y",
+     "stagger": 0.08,
+     "keyframes": [
       {
        "box": [
         500,
@@ -93,13 +96,14 @@
      ]
     },
     {
+     "type": "text",
      "text": "René Descartes",
      "font": "style-script",
      "color": "#e6bf6b",
-     "at": 2.6,
-     "enter": "draw",
-     "gap": 0.035,
-     "poses": [
+     "start": 2.6,
+     "animateIn": "wipe",
+     "stagger": 0.035,
+     "keyframes": [
       {
        "box": [
         500,

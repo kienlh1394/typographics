@@ -1,8 +1,8 @@
 {
   "name": "typographics",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Turn a line of English or Vietnamese into hand-lettering style lockups and layered video assets, with real fonts",
+  "description": "Kinetic typography videos and hand-lettering lockups from plain English or Vietnamese text, with real fonts",
   "license": "MIT",
   "repository": "github:kienlh1394/typographics",
   "bin": {

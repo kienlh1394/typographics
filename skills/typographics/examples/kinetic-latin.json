@@ -1,36 +1,37 @@
 {
- "w": 1280,
- "h": 720,
+ "width": 1280,
+ "height": 720,
  "scenes": [
   {
-   "bg": "#efe4d0",
-   "dur": 3.1,
-   "els": [
+   "background": "#efe4d0",
+   "duration": 3.1,
+   "layers": [
     {
-     "kind": "shape",
-     "w": 620,
-     "h": 900,
-     "round": 0,
+     "type": "shape",
+     "width": 620,
+     "height": 900,
+     "cornerRadius": 0,
      "fill": "#bcd3c6",
-     "at": 0.9,
-     "poses": [
+     "start": 0.9,
+     "keyframes": [
       {
        "x": 1900,
        "y": 450
       },
       {
-       "t": 0.95,
+       "time": 0.95,
        "x": 1290,
        "y": 450
       }
      ]
     },
     {
+     "type": "text",
      "text": "LÓREM ÌPSÛM",
      "font": "anton",
      "color": "#12382f",
-     "enter": "rise",
-     "poses": [
+     "animateIn": "slide-up",
+     "keyframes": [
       {
        "box": [
         160,
@@ -40,7 +41,7 @@
        ]
       },
       {
-       "t": 0.95,
+       "time": 0.95,
        "box": [
         90,
         590,
@@ -53,12 +54,13 @@
      ]
     },
     {
+     "type": "text",
      "text": "dölor sît",
      "font": "style-script",
      "color": "#12382f",
-     "enter": "draw",
-     "at": 1.05,
-     "poses": [
+     "animateIn": "wipe",
+     "start": 1.05,
+     "keyframes": [
       {
        "box": [
         90,
@@ -71,13 +73,13 @@
      ]
     },
     {
-     "kind": "pill",
+     "type": "pill",
      "text": "åmet élit",
      "font": "big-shoulders-display:800",
      "color": "#efe4d0",
      "fill": "#12382f",
-     "round": 0,
-     "at": 1.4,
+     "cornerRadius": 0,
+     "start": 1.4,
      "box": [
       90,
       360,
@@ -86,12 +88,13 @@
      ]
     },
     {
+     "type": "text",
      "text": "TÊMPÕR",
      "font": "phudu:900",
      "color": "#43243f",
-     "enter": "grow",
-     "at": 1.95,
-     "poses": [
+     "animateIn": "scale-y",
+     "start": 1.95,
+     "keyframes": [
       {
        "box": [
         1030,
@@ -105,100 +108,101 @@
    ]
   },
   {
-   "bg": "#43243f",
-   "cut": "up",
-   "dur": 2.6,
-   "els": [
+   "background": "#43243f",
+   "transition": "wipe-up",
+   "duration": 2.6,
+   "layers": [
     {
-     "kind": "ribbon",
+     "type": "marquee",
      "text": "NÕSTRÜD",
      "font": "anton",
      "color": "#e6bf6b",
      "fill": "#43243f",
      "y": 0,
-     "h": 225,
-     "rot": 0,
+     "height": 225,
+     "rotation": 0,
      "from": "left",
-     "at": 0.1
+     "start": 0.1
     },
     {
-     "kind": "ribbon",
+     "type": "marquee",
      "text": "ÛLLÁMÇO",
      "font": "phudu:900",
      "color": "#43243f",
      "fill": "#e6bf6b",
      "y": 225,
-     "h": 225,
-     "rot": 0,
+     "height": 225,
+     "rotation": 0,
      "from": "right",
-     "at": 0.3
+     "start": 0.3
     },
     {
-     "kind": "ribbon",
+     "type": "marquee",
      "text": "LÀBÖRÍS",
      "font": "anton",
      "color": "#efe4d0",
      "fill": "#c4623a",
      "y": 450,
-     "h": 225,
-     "rot": 0,
+     "height": 225,
+     "rotation": 0,
      "from": "left",
-     "at": 0.5
+     "start": 0.5
     },
     {
-     "kind": "ribbon",
+     "type": "marquee",
      "text": "NÕSTRÜD",
      "font": "phudu:900",
      "color": "#12382f",
      "fill": "#bcd3c6",
      "y": 675,
-     "h": 225,
-     "rot": 0,
+     "height": 225,
+     "rotation": 0,
      "from": "right",
-     "at": 0.7
+     "start": 0.7
     }
    ]
   },
   {
-   "bg": "#e6bf6b",
-   "cut": "door",
-   "dur": 2.9,
-   "els": [
+   "background": "#e6bf6b",
+   "transition": "barn-door",
+   "duration": 2.9,
+   "layers": [
     {
-     "kind": "shape",
-     "w": 1000,
+     "type": "shape",
+     "width": 1000,
      "fill": "#c4623a",
-     "poses": [
+     "keyframes": [
       {
        "x": 800,
        "y": 1500
       },
       {
-       "t": 0.1,
+       "time": 0.1,
        "x": 800,
        "y": 980
       }
      ]
     },
     {
-     "kind": "arc",
+     "type": "text-on-path",
      "text": "ÇONSÉQÜÃT DÛIS ÂUTÈ",
      "font": "anton",
      "color": "#43243f",
      "x": 800,
      "y": 980,
-     "r": 560,
-     "size": 150,
-     "at": 0.35,
-     "spin": 0.03
+     "radius": 560,
+     "fontSize": 150,
+     "start": 0.35,
+     "rotationSpeed": 0.03
     },
     {
+     "type": "text",
      "text": "îrürê",
      "font": "style-script",
      "color": "#efe4d0",
-     "enter": "draw",
-     "at": 1.35,
-     "poses": [
+     "animateIn": "wipe",
+     "start": 1.35,
+     "keyframes": [
       {
        "box": [
         520,
@@ -212,36 +216,37 @@
    ]
   },
   {
-   "bg": "#12382f",
-   "cut": "left",
-   "dur": 3,
-   "els": [
+   "background": "#12382f",
+   "transition": "wipe-left",
+   "duration": 3,
+   "layers": [
     {
-     "kind": "shape",
-     "w": 430,
-     "h": 900,
-     "round": 0,
+     "type": "shape",
+     "width": 430,
+     "height": 900,
+     "cornerRadius": 0,
      "fill": "#c4623a",
-     "at": 0.9,
-     "poses": [
+     "start": 0.9,
+     "keyframes": [
       {
        "x": 1830,
        "y": 450
       },
       {
-       "t": 0.95,
+       "time": 0.95,
        "x": 1385,
        "y": 450
       }
      ]
     },
     {
+     "type": "text",
      "text": "Mágnä",
      "font": "style-script",
      "color": "#e6bf6b",
-     "enter": "draw",
-     "at": 0.2,
-     "poses": [
+     "animateIn": "wipe",
+     "start": 0.2,
+     "keyframes": [
       {
        "box": [
         480,
@@ -251,24 +256,25 @@
        ]
       },
       {
-       "t": 0.95,
+       "time": 0.95,
        "box": [
         1410,
         90,
         150,
         720
        ],
-       "rot": 90
+       "rotation": 90
       }
      ]
     },
     {
+     "type": "text",
      "text": "ÀLÏQÜA",
      "font": "anton",
      "color": "#efe4d0",
-     "enter": "rise",
-     "at": 0.45,
-     "poses": [
+     "animateIn": "slide-up",
+     "start": 0.45,
+     "keyframes": [
       {
        "box": [
         360,
@@ -278,24 +284,25 @@
        ]
       },
       {
-       "t": 0.95,
+       "time": 0.95,
        "box": [
         1200,
         90,
         210,
         720
        ],
-       "rot": 90
+       "rotation": 90
       }
      ]
     },
     {
+     "type": "text",
      "text": "ÉNÎM",
      "font": "phudu:900",
      "color": "#bcd3c6",
-     "enter": "stretch",
-     "at": 1.25,
-     "poses": [
+     "animateIn": "stretch",
+     "start": 1.25,
+     "keyframes": [
       {
        "box": [
         90,
@@ -308,12 +315,13 @@
      ]
     },
     {
+     "type": "text",
      "text": "vèniäm qûis",
      "font": "style-script",
      "color": "#e6bf6b",
-     "enter": "draw",
-     "at": 1.75,
-     "poses": [
+     "animateIn": "wipe",
+     "start": 1.75,
+     "keyframes": [
       {
        "box": [
         90,
@@ -328,181 +336,181 @@
    ]
   },
   {
-   "bg": "#bcd3c6",
-   "cut": "slant",
-   "dur": 2.3,
-   "els": [
+   "background": "#bcd3c6",
+   "transition": "diagonal-wipe",
+   "duration": 2.3,
+   "layers": [
     {
-     "kind": "march",
+     "type": "elongation",
      "text": "VÉLÍTÊ",
      "font": "phudu:900",
      "color": "#12382f",
-     "h": 300,
+     "height": 300,
      "y": 450,
-     "climb": 20,
-     "at": 0.1
+     "stepY": 20,
+     "start": 0.1
     }
    ]
   },
   {
-   "bg": "#c4623a",
-   "cut": "up",
-   "dur": 2.5,
-   "els": [
+   "background": "#c4623a",
+   "transition": "wipe-up",
+   "duration": 2.5,
+   "layers": [
     {
-     "kind": "shape",
-     "w": 200,
-     "h": 150,
-     "round": 0,
+     "type": "shape",
+     "width": 200,
+     "height": 150,
+     "cornerRadius": 0,
      "fill": "#a94f2c",
-     "at": 0.1,
-     "poses": [
+     "start": 0.1,
+     "keyframes": [
       {
        "x": 100,
        "y": 975
       },
       {
-       "t": 0.15000000000000002,
+       "time": 0.15000000000000002,
        "x": 100,
        "y": 825
       }
      ]
     },
     {
-     "kind": "shape",
-     "w": 200,
-     "h": 260,
-     "round": 0,
+     "type": "shape",
+     "width": 200,
+     "height": 260,
+     "cornerRadius": 0,
      "fill": "#b45631",
-     "at": 0.22,
-     "poses": [
+     "start": 0.22,
+     "keyframes": [
       {
        "x": 300,
        "y": 1030
       },
       {
-       "t": 0.27,
+       "time": 0.27,
        "x": 300,
        "y": 770
       }
      ]
     },
     {
-     "kind": "shape",
-     "w": 200,
-     "h": 200,
-     "round": 0,
+     "type": "shape",
+     "width": 200,
+     "height": 200,
+     "cornerRadius": 0,
      "fill": "#a94f2c",
-     "at": 0.33999999999999997,
-     "poses": [
+     "start": 0.33999999999999997,
+     "keyframes": [
       {
        "x": 500,
        "y": 1000
       },
       {
-       "t": 0.38999999999999996,
+       "time": 0.38999999999999996,
        "x": 500,
        "y": 800
       }
      ]
     },
     {
-     "kind": "shape",
-     "w": 200,
-     "h": 330,
-     "round": 0,
+     "type": "shape",
+     "width": 200,
+     "height": 330,
+     "cornerRadius": 0,
      "fill": "#b45631",
-     "at": 0.45999999999999996,
-     "poses": [
+     "start": 0.45999999999999996,
+     "keyframes": [
       {
        "x": 700,
        "y": 1065
       },
       {
-       "t": 0.51,
+       "time": 0.51,
        "x": 700,
        "y": 735
       }
      ]
     },
     {
-     "kind": "shape",
-     "w": 200,
-     "h": 240,
-     "round": 0,
+     "type": "shape",
+     "width": 200,
+     "height": 240,
+     "cornerRadius": 0,
      "fill": "#a94f2c",
-     "at": 0.58,
-     "poses": [
+     "start": 0.58,
+     "keyframes": [
       {
        "x": 900,
        "y": 1020
       },
       {
-       "t": 0.63,
+       "time": 0.63,
        "x": 900,
        "y": 780
       }
      ]
     },
     {
-     "kind": "shape",
-     "w": 200,
-     "h": 300,
-     "round": 0,
+     "type": "shape",
+     "width": 200,
+     "height": 300,
+     "cornerRadius": 0,
      "fill": "#b45631",
-     "at": 0.7,
-     "poses": [
+     "start": 0.7,
+     "keyframes": [
       {
        "x": 1100,
        "y": 1050
       },
       {
-       "t": 0.75,
+       "time": 0.75,
        "x": 1100,
        "y": 750
       }
      ]
     },
     {
-     "kind": "shape",
-     "w": 200,
-     "h": 180,
-     "round": 0,
+     "type": "shape",
+     "width": 200,
+     "height": 180,
+     "cornerRadius": 0,
      "fill": "#a94f2c",
-     "at": 0.82,
-     "poses": [
+     "start": 0.82,
+     "keyframes": [
       {
        "x": 1300,
        "y": 990
       },
       {
-       "t": 0.87,
+       "time": 0.87,
        "x": 1300,
        "y": 810
       }
      ]
     },
     {
-     "kind": "shape",
-     "w": 200,
-     "h": 270,
-     "round": 0,
+     "type": "shape",
+     "width": 200,
+     "height": 270,
+     "cornerRadius": 0,
      "fill": "#b45631",
-     "at": 0.94,
-     "poses": [
+     "start": 0.94,
+     "keyframes": [
       {
        "x": 1500,
        "y": 1035
       },
       {
-       "t": 0.99,
+       "time": 0.99,
        "x": 1500,
        "y": 765
       }
      ]
     },
     {
-     "kind": "lens",
+     "type": "bulge",
      "text": "Éxçèptëur sînt ôccæcãt",
      "font": "big-shoulders-display:800",
      "color": "#efe4d0",
@@ -512,34 +520,35 @@
       1200,
       170
      ],
-     "at": 0.1
+     "start": 0.1
     }
    ]
   },
   {
-   "bg": "#43243f",
-   "cut": "iris",
-   "dur": 3.2,
-   "cam": [
+   "background": "#43243f",
+   "transition": "iris",
+   "duration": 3.2,
+   "camera": [
     {
-     "s": 2.1,
-     "rot": 9,
+     "scale": 2.1,
+     "rotation": 9,
      "x": -300,
      "y": 60
     },
     {
-     "t": 0.75
+     "time": 0.75
     }
    ],
-   "els": [
+   "layers": [
     {
+     "type": "text",
      "text": "ÇÛPÍDÀTÄT",
      "font": "anton",
      "color": "#e6bf6b",
-     "enter": "drop",
-     "gap": 0.06,
-     "at": 0.25,
-     "poses": [
+     "animateIn": "slide-down",
+     "stagger": 0.06,
+     "start": 0.25,
+     "keyframes": [
       {
        "box": [
         90,
@@ -551,12 +560,13 @@
      ]
     },
     {
+     "type": "text",
      "text": "prôïdént",
      "font": "style-script",
      "color": "#bcd3c6",
-     "enter": "draw",
-     "at": 1.3,
-     "poses": [
+     "animateIn": "wipe",
+     "start": 1.3,
+     "keyframes": [
       {
        "box": [
         90,
@@ -569,13 +579,13 @@
      ]
     },
     {
-     "kind": "shape",
-     "w": 260,
-     "h": 130,
-     "round": 0,
+     "type": "shape",
+     "width": 260,
+     "height": 130,
+     "cornerRadius": 0,
      "fill": "#c4623a",
-     "at": 1.6,
-     "poses": [
+     "start": 1.6,
+     "keyframes": [
       {
        "x": 1380,
        "y": 745

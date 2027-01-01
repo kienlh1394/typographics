@@ -1,20 +1,21 @@
 {
- "w": 1280,
- "h": 640,
+ "width": 1280,
+ "height": 640,
  "scenes": [
   {
-   "bg": "#efe4d0",
-   "dur": 4.8,
-   "drift": 0,
-   "els": [
+   "background": "#efe4d0",
+   "duration": 4.8,
+   "pushIn": 0,
+   "layers": [
     {
+     "type": "text",
      "text": "THE ONLY THING WE HAVE TO FEAR IS",
      "font": "big-shoulders-display:800",
      "color": "#12382f",
-     "at": 0,
-     "enter": "rise",
-     "gap": 0.03,
-     "poses": [
+     "start": 0,
+     "animateIn": "slide-up",
+     "stagger": 0.03,
+     "keyframes": [
       {
        "box": [
         80,
@@ -27,13 +28,14 @@
      ]
     },
     {
+     "type": "text",
      "text": "FEAR",
      "font": "phudu:900",
      "color": "#c4623a",
-     "at": 1.3,
-     "enter": "grow",
-     "gap": 0.08,
-     "poses": [
+     "start": 1.3,
+     "animateIn": "scale-y",
+     "stagger": 0.08,
+     "keyframes": [
       {
        "box": [
         80,
@@ -43,7 +45,7 @@
        ]
       },
       {
-       "t": 2.15,
+       "time": 2.15,
        "box": [
         80,
         185,
@@ -55,32 +57,33 @@
      ]
     },
     {
-     "kind": "shape",
-     "w": 520,
-     "h": 800,
-     "round": 0,
+     "type": "shape",
+     "width": 520,
+     "height": 800,
+     "cornerRadius": 0,
      "fill": "#12382f",
-     "at": 0,
-     "poses": [
+     "start": 0,
+     "keyframes": [
       {
        "x": 2060,
        "y": 585
       },
       {
-       "t": 2.15,
+       "time": 2.15,
        "x": 1440,
        "y": 585
       }
      ]
     },
     {
+     "type": "text",
      "text": "itself.",
      "font": "style-script",
      "color": "#e6bf6b",
-     "at": 2.45,
-     "enter": "draw",
-     "gap": 0.035,
-     "poses": [
+     "start": 2.45,
+     "animateIn": "wipe",
+     "stagger": 0.035,
+     "keyframes": [
       {
        "box": [
         1215,
@@ -93,13 +96,14 @@
      ]
     },
     {
+     "type": "text",
      "text": "FRANKLIN D.",
      "font": "big-shoulders-display:800",
      "color": "#efe4d0",
-     "at": 3,
-     "enter": "rise",
-     "gap": 0.02,
-     "poses": [
+     "start": 3,
+     "animateIn": "slide-up",
+     "stagger": 0.02,
+     "keyframes": [
       {
        "box": [
         1215,
@@ -112,13 +116,14 @@
      ]
     },
     {
+     "type": "text",
      "text": "ROOSEVELT",
      "font": "big-shoulders-display:800",
      "color": "#efe4d0",
-     "at": 3.1,
-     "enter": "rise",
-     "gap": 0.02,
-     "poses": [
+     "start": 3.1,
+     "animateIn": "slide-up",
+     "stagger": 0.02,
+     "keyframes": [
       {
        "box": [
         1215,

@@ -15,30 +15,50 @@ Basis: principles 1 to 6 come from a frame-by-frame reading of one 80-second Vie
 7. **Letters arrive in a wave.** 0.03 to 0.06 s between letters, small overshoot, then rest. Something must be still long enough to read. (Our setting, tuned by eye.)
 8. **Accents are part of the letter.** Split text by grapheme, and fit boxes to real ink, so `Ế` or `Ç` never loses a mark or hits the edge.
 
+Principles 9 to 12 come from sampled frames (about 36 per video, plus denser passages) of four pieces published by the studio Optious: a [brand video](https://youtu.be/TDC7eVrkduY), a [product ad](https://youtu.be/ZALdXJdRAq0), a [lyric edit](https://youtu.be/pE48okPceHA) and an [After Effects lesson](https://youtu.be/UzTQcymq9GI). Again, only the reasoning is taken, and the drawings and code here are our own.
+
+9. **Loud, then nearly empty.** A frame full of type is followed by one small line on a flat ground. The quiet scene is what makes the next loud one loud.
+10. **A picture can be a word.** A small animated icon sits inside the sentence, at cap height, and is read in order with the words.
+11. **Keep what is on screen.** Letters rearrange into the next word, or one slot in a sentence rolls through options while the rest stays put.
+12. **Scale carries the cut.** Fly through the old frame into the new one. Open the tracking to slow a single word down.
+
+## From plain lines
+
+`node bin/typographics.mjs kinetic "Lorem ipsum | dolor sit" "tracking: TEMPOR" -o out/reel.mp4` builds a spec with the presets in `bin/compose.mjs` and renders it. Use it as the first draft, then edit the saved JSON. `examples/presets-*.json` are three such drafts.
+
 ## Spec
 
 `node bin/typographics.mjs kinetic examples/kinetic-vi.json out/reel.mp4`
 
-Stage units are 1600 x 900. A scene has `bg`, `dur`, `cut` (`left up iris slant door cut`), optional `cam` poses `{t, x, y, s, rot}`, optional `drift` (slow zoom per second, default 0.012; use 0 for small GIFs) and `els`.
+Names follow common motion design usage. The stage is 1600 units wide (900 for vertical video) and as tall as the output ratio needs; times are in seconds from the start of the scene.
 
 ```json
-{ "text": "LOREM", "font": "anton", "color": "#12382f", "enter": "rise", "at": 0,
-  "poses": [ { "box": [160, 270, 1280, 340] },
-             { "t": 0.95, "box": [90, 590, 1420, 230], "color": "#c4623a", "align": "left" } ] }
+{ "width": 1920, "height": 1080,
+  "scenes": [ { "background": "#efe4d0", "duration": 3, "transition": "iris",
+    "layers": [
+      { "type": "text", "text": "LOREM", "font": "anton", "color": "#12382f", "animateIn": "slide-up", "start": 0,
+        "keyframes": [ { "box": [160, 270, 1280, 340] },
+                       { "time": 0.95, "box": [90, 590, 1420, 230], "color": "#c4623a", "align": "left" } ] } ] } ] }
 ```
 
-Each pose is the phrase's place in one beat: `box` is `[x, y, width, height]`, with optional `rot`, `color`, `align`. Text is scaled to fit its box.
+- **Scene:** `background`, `duration`, `layers` (first is at the back), `transition` (`cut`, `wipe-left`, `wipe-up`, `iris`, `diagonal-wipe`, `barn-door`, `zoom-through`), `camera` (keyframes with `time`, `x`, `y`, `scale`, `rotation`), `pushIn` (slow zoom per second, default 0.012; 0 keeps GIFs small).
+- **Text keyframe:** the place of the phrase in one beat. `box` is `[x, y, width, height]`, with optional `rotation`, `color`, `align`, `tracking` (extra letter spacing in em). Text is scaled to fit its box.
+- **Timing:** `start`, `end`, `duration`, `stagger` (delay between letters).
 
-| `kind` | Use it for |
-|---|---|
-| `text` (default) | a phrase; `enter`: `type rise drop grow stretch draw` (`draw` for scripts) |
-| `pill` | a dot that runs and leaves a container with words; `round: 0` for a block |
-| `ribbon` | running strips at any angle (`rot`), slogans, lists |
-| `arc` | words around an object |
-| `march` | a held syllable; `climb` turns it into a staircase |
-| `lens` | emphasis travelling through a line |
-| `shape` | disc, ring or bar that supports the beat |
+| `type` | Use it for | Own fields |
+|---|---|---|
+| `text` (default) | a phrase | `animateIn`: `pop`, `slide-up`, `slide-down`, `scale-y`, `stretch`, `wipe` (for scripts) |
+| `pill` | a dot that grows into a label; `cornerRadius: 0` for a block | `box`, `fill` |
+| `marquee` | scrolling strips at any angle, slogans, lists | `y`, `height`, `rotation`, `from`, `fill` |
+| `text-on-path` | words around a circle | `x`, `y`, `radius`, `fontSize`, `rotationSpeed` |
+| `elongation` | a held syllable, its last letter repeated | `height`, `y`, `repeat`, `stepY` (staircase) |
+| `bulge` | emphasis travelling through a line | `box` |
+| `morph` | one word turning into another | `to`, `box`, `time` (when it changes), `accent` |
+| `text-rotator` | one slot rolling through words | `text`, `words`, `after`, `box`, `interval`, `accent` |
+| `shape` | disc, ring or bar that supports the beat | `width`, `height`, `cornerRadius`, `stroke`, `pulse` |
 
-The three files in `examples/` are the same seven scenes with plain Latin, accented Latin and Vietnamese placeholder text. Start from one and replace words, boxes and times. `examples/quotes/` holds five short one-scene pieces (2:1) built from public-domain quotes.
+Inline icons: write `{arrow}`, `{star}`, `{sparkle}`, `{heart}`, `{bolt}`, `{eyes}` or `{dot}` inside any text. They are drawn by the engine, so no emoji font is needed.
+
+The three `kinetic-*.json` files in `examples/` are the same seven scenes with plain Latin, accented Latin and Vietnamese placeholder text. Start from one and replace words, boxes and times. `examples/quotes/` holds five short one-scene pieces (2:1) built from public-domain quotes.
 
 Look at frames from the middle of every beat, not only the last one: `--at 2.5` with a `.png` output renders a single moment.

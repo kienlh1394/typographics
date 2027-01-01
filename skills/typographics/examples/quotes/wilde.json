@@ -1,20 +1,21 @@
 {
- "w": 1280,
- "h": 640,
+ "width": 1280,
+ "height": 640,
  "scenes": [
   {
-   "bg": "#43243f",
-   "dur": 4.8,
-   "drift": 0,
-   "els": [
+   "background": "#43243f",
+   "duration": 4.8,
+   "pushIn": 0,
+   "layers": [
     {
+     "type": "text",
      "text": "I CAN RESIST",
      "font": "big-shoulders-display:800",
      "color": "#bcd3c6",
-     "at": 0,
-     "enter": "rise",
-     "gap": 0.035,
-     "poses": [
+     "start": 0,
+     "animateIn": "slide-up",
+     "stagger": 0.035,
+     "keyframes": [
       {
        "box": [
         80,
@@ -24,7 +25,7 @@
        ]
       },
       {
-       "t": 0.8,
+       "time": 0.8,
        "box": [
         80,
         70,
@@ -36,13 +37,14 @@
      ]
     },
     {
+     "type": "text",
      "text": "EVERYTHING EXCEPT",
      "font": "big-shoulders-display:800",
      "color": "#bcd3c6",
-     "at": 0.95,
-     "enter": "rise",
-     "gap": 0.03,
-     "poses": [
+     "start": 0.95,
+     "animateIn": "slide-up",
+     "stagger": 0.03,
+     "keyframes": [
       {
        "box": [
         80,
@@ -55,14 +57,15 @@
      ]
     },
     {
+     "type": "text",
      "text": "temptation.",
      "font": "style-script",
      "color": "#e6bf6b",
-     "at": 1.95,
-     "enter": "draw",
-     "gap": 0.035,
-     "len": 1.15,
-     "poses": [
+     "start": 1.95,
+     "animateIn": "wipe",
+     "stagger": 0.035,
+     "duration": 1.15,
+     "keyframes": [
       {
        "box": [
         80,
@@ -75,13 +78,14 @@
      ]
     },
     {
+     "type": "text",
      "text": "OSCAR WILDE",
      "font": "big-shoulders-display:800",
      "color": "#c4623a",
-     "at": 3,
-     "enter": "rise",
-     "gap": 0.02,
-     "poses": [
+     "start": 3,
+     "animateIn": "slide-up",
+     "stagger": 0.02,
+     "keyframes": [
       {
        "box": [
         1180,

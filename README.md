@@ -11,6 +11,9 @@ English, accented Latin and Vietnamese. Real open-source fonts, rendered in your
 | ![I came, I saw, I conquered. Julius Caesar](docs/covers/caesar.gif) | ![To be, or not to be, that is the question. William Shakespeare](docs/covers/shakespeare.gif) |
 
 ```bash
+# a kinetic video from plain lines, one scene per line
+npx github:kienlh1394/typographics kinetic "Lorem ipsum | dolor sit amet" "magna [aliqua/veniam/nostrud] enim" "DOLOR > LORDO" -o out/reel.mp4
+
 # a lettering lockup from one line
 npx github:kienlh1394/typographics "*Lorem* ~et~ | *ipsum* ~in~ | *dolor*" --mood love -o out
 
@@ -30,6 +33,22 @@ node bin/typographics.mjs kinetic examples/quotes/wilde.json out/wilde.mp4
 
 ## How it works
 
+### Type lines, get scenes
+
+Each argument is one scene. A preset is picked from the shape of the line, or you name it: `"tracking: TEMPOR"`.
+
+![Presets with lorem ipsum in Vietnamese, plain Latin and accented Latin](docs/presets.gif)
+
+| In a line | What happens |
+|---|---|
+| `first \| second` | two or more phrases share the scene and make room for each other |
+| `magna [aliqua/veniam/nostrud] enim` | one slot rolls through a list (text rotator) |
+| `DOLOR > LORDO` | shared letters fly to their new places (morph) |
+| `lorem {arrow} ipsum` | an animated inline icon: `arrow` `star` `sparkle` `heart` `bolt` `eyes` `dot` |
+| a long sentence | wraps into stacked rows that arrive one by one |
+
+Presets: `title` `stack` `rotate-column` `pill` `marquee` `text-on-path` `tracking` `bulge` `elongation` `morph` `text-rotator` `paragraph`. Palettes: `earth` `mono` `pastel`. Vertical video: `--size 1080x1920`. The command also saves the JSON spec next to the video, so you can adjust any beat and render it again.
+
 ### Kinetic scenes
 
 **Every beat is a complete layout, and motion is the path between two layouts.** A phrase enters large, then shrinks, moves or turns into a column when the next one arrives. You describe where each phrase sits on each beat; the engine fits the text to its real ink and animates the change.
@@ -40,7 +59,7 @@ The same scenes work with accents. Top to bottom: plain Latin, accented Latin, V
 
 ![The same scenes in plain Latin, accented Latin and Vietnamese](docs/scripts.jpg)
 
-Seven building blocks: phrases, pills, ribbons, text on an arc, held syllables, a travelling lens and supporting shapes. The reasoning behind them is in [kinetic.md](skills/typographics/references/kinetic.md).
+Nine layer types: text, pill, marquee, text on a path, elongation, bulge, morph, text rotator and shape. They move with keyframes, tracking, staggered letters, camera moves and scene transitions, including zoom-through. The reasoning behind them is in [kinetic.md](skills/typographics/references/kinetic.md).
 
 ### Lettering lockups
 
@@ -110,15 +129,16 @@ Built and tested on Windows. Help is welcome on any of these:
 
 - [x] Kinetic scenes, PNG, MP4 and transparent layer export on Windows
 - [x] English, accented Latin and Vietnamese input
-- [ ] Build a kinetic spec straight from plain lines on the command line (today: edit an example, or ask Claude)
+- [x] Build a kinetic video straight from plain lines on the command line
+- [x] Vertical and square kinetic output
 - [ ] Sync beats to an audio file
-- [ ] Vertical 9:16 kinetic examples
 - [ ] Test on macOS
 - [ ] Test on Linux
 - [ ] Capitalisation rules checked for English (current ones come from Vietnamese lettering)
 - [ ] Readability tests with human readers (so far: OCR and vision models)
 - [ ] Audio in MP4 output
-- [ ] English names inside the code and JSON specs
+- [x] Standard typography and motion design terms in the CLI and JSON files
+- [ ] English names inside the source code of the lockup engine
 
 Tried it on macOS or Linux? [Open an issue](https://github.com/kienlh1394/typographics/issues/new) with your OS, Node version and the output, even if everything worked.
 

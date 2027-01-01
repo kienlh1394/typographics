@@ -1,20 +1,21 @@
 {
- "w": 1280,
- "h": 640,
+ "width": 1280,
+ "height": 640,
  "scenes": [
   {
-   "bg": "#e6bf6b",
-   "dur": 4.8,
-   "drift": 0,
-   "els": [
+   "background": "#e6bf6b",
+   "duration": 4.8,
+   "pushIn": 0,
+   "layers": [
     {
+     "type": "text",
      "text": "TO BE,",
      "font": "anton",
      "color": "#43243f",
-     "at": 0,
-     "enter": "rise",
-     "gap": 0.035,
-     "poses": [
+     "start": 0,
+     "animateIn": "slide-up",
+     "stagger": 0.035,
+     "keyframes": [
       {
        "box": [
         200,
@@ -24,7 +25,7 @@
        ]
       },
       {
-       "t": 0.85,
+       "time": 0.85,
        "box": [
         80,
         90,
@@ -36,32 +37,33 @@
      ]
     },
     {
-     "kind": "shape",
-     "w": 900,
-     "h": 1020,
-     "round": 0,
+     "type": "shape",
+     "width": 900,
+     "height": 1020,
+     "cornerRadius": 0,
      "fill": "#43243f",
-     "at": 0,
-     "poses": [
+     "start": 0,
+     "keyframes": [
       {
        "x": 2150,
        "y": 450
       },
       {
-       "t": 0.85,
+       "time": 0.85,
        "x": 1250,
        "y": 450
       }
      ]
     },
     {
+     "type": "text",
      "text": "OR NOT",
      "font": "anton",
      "color": "#e6bf6b",
-     "at": 1.1,
-     "enter": "rise",
-     "gap": 0.035,
-     "poses": [
+     "start": 1.1,
+     "animateIn": "slide-up",
+     "stagger": 0.035,
+     "keyframes": [
       {
        "box": [
         880,
@@ -74,13 +76,14 @@
      ]
     },
     {
+     "type": "text",
      "text": "TO BE,",
      "font": "anton",
      "color": "#e6bf6b",
-     "at": 1.45,
-     "enter": "rise",
-     "gap": 0.035,
-     "poses": [
+     "start": 1.45,
+     "animateIn": "slide-up",
+     "stagger": 0.035,
+     "keyframes": [
       {
        "box": [
         880,
@@ -93,33 +96,34 @@
      ]
     },
     {
-     "kind": "shape",
-     "w": 1700,
-     "h": 400,
-     "round": 0,
+     "type": "shape",
+     "width": 1700,
+     "height": 400,
+     "cornerRadius": 0,
      "fill": "#12382f",
-     "at": 0,
-     "poses": [
+     "start": 0,
+     "keyframes": [
       {
        "x": 800,
        "y": 1180
       },
       {
-       "t": 2,
+       "time": 2,
        "x": 800,
        "y": 760
       }
      ]
     },
     {
+     "type": "text",
      "text": "that is the question.",
      "font": "style-script",
      "color": "#efe4d0",
-     "at": 2.25,
-     "enter": "draw",
-     "gap": 0.035,
-     "len": 0.9,
-     "poses": [
+     "start": 2.25,
+     "animateIn": "wipe",
+     "stagger": 0.035,
+     "duration": 0.9,
+     "keyframes": [
       {
        "box": [
         80,
@@ -132,13 +136,14 @@
      ]
     },
     {
+     "type": "text",
      "text": "WILLIAM SHAKESPEARE",
      "font": "big-shoulders-display:800",
      "color": "#e6bf6b",
-     "at": 3,
-     "enter": "rise",
-     "gap": 0.02,
-     "poses": [
+     "start": 3,
+     "animateIn": "slide-up",
+     "stagger": 0.02,
+     "keyframes": [
       {
        "box": [
         1060,

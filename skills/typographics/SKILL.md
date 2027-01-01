@@ -9,7 +9,7 @@ Goal: the reader gets the message in one second and the arrangement looks delibe
 
 ## Moving or still?
 
-- **Several lines, a script, lyrics or "kinetic typography"**: read `references/kinetic.md`, plan the beats, copy the closest file in `examples/`, replace words, boxes and times, then run `node bin/typographics.mjs kinetic my.json out/reel.mp4`. Check a frame in the middle of every beat (`--at 2.5` with a `.png` output).
+- **Several lines, a script, lyrics or "kinetic typography"**: read `references/kinetic.md` and plan the beats. Draft with `node bin/typographics.mjs kinetic "line one | part two" "line two" -o out/reel.mp4` (one scene per argument; `--help` lists presets, rolling words, morph and icons), then edit the saved JSON and render with `node bin/typographics.mjs kinetic out/reel.json out/reel.mp4`. Check a frame in the middle of every beat (`--at 2.5` with a `.png` output).
 - **One line, a poster or a keyword**: follow the workflow below.
 
 ## Workflow for a lockup
@@ -20,23 +20,23 @@ Goal: the reader gets the message in one second and the arrangement looks delibe
    `|` new row, `*key word*`, `~connector~`, `//` small secondary text.
 4. **Get three options:**
    ```bash
-   node bin/typographics.mjs layout "*Nap* *first* | ~and~ *worry* | *later* // Sunday rules" --mood fun -o out
+   node bin/typographics.mjs layout "*Lorem* ~et~ | *ipsum* ~in~ | *dolor* // sit amet" --mood fun -o out
    ```
    `--mood`: `longing`, `love`, `fun`, `holiday`, `nostalgic`, `bold`, `poetic`.
    Force choices with `--layout`, `--effect`, `--palette` (values: `--help`), `--size 1080x1920`, `--image bg.jpg`, `--count`. Without `layout`, the same command also renders all three.
    Each option is an editable JSON spec, printed with its reasons.
 5. **Render all three** (safe to run in parallel):
    ```bash
-   node bin/typographics.mjs render out/pa1-....json out/pa1.png
-   node bin/typographics.mjs render out/pa1-....json out/pa1.mp4 --fps 30
-   node bin/typographics.mjs render out/pa1-....json out/pa1.lop.json
+   node bin/typographics.mjs render out/option-1-....json out/option-1.png
+   node bin/typographics.mjs render out/option-1-....json out/option-1.mp4 --fps 30
+   node bin/typographics.mjs render out/option-1-....json out/option-1.layers.json
    ```
-   `.lop.json` writes one transparent image per word and swash, with position and entry time, for Remotion or a video editor.
+   `.layers.json` writes one transparent image per word and swash, with position and entry time, for Remotion or a video editor.
    The script prints why each word got its case, how much any letter is covered, and warnings. Do not deliver while a warning remains.
-6. **Look at the image.** Read it aloud in the order your eye moves: is it still the sentence? Squint: is it one shape? Check every diacritic. Fix by editing the JSON (`rows`, `fonts`, `mau`, `effect`, `h`, `xoay`, `gap`) and rendering again.
+6. **Look at the image.** Read it aloud in the order your eye moves: is it still the sentence? Squint: is it one shape? Check every diacritic. Fix by editing the JSON (`rows`, `fonts`, `palette`, `effect`, `case`, `rotation`, `gap`) and rendering again.
 7. **Deliver three options**, one sentence each on the mood and where it fits.
 
-Several lockups on one sheet: `{ "w", "h", "mau", "bo": [spec, spec, ...] }`.
+Several lockups on one sheet: `{ "width", "height", "palette", "lockups": [spec, spec, ...] }`.
 
 ## References
 
