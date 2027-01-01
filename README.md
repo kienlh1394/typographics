@@ -16,7 +16,7 @@ A Claude skill that turns a short line of English or Vietnamese into a hand-lett
 Copy the skill folder into your skills directory, then ask Claude for a lettering design.
 
 ```bash
-git clone <this repository>
+git clone https://github.com/kienlh1394/typographics
 cp -r typographics/skills/typographics ~/.claude/skills/
 ```
 
